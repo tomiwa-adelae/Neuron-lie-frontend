@@ -58,7 +58,7 @@ export function formatDate(
 export const formatMoneyInput = (inputValue: string | number) => {
   if (inputValue == null) return "";
 
-  let value = String(inputValue);
+  const value = String(inputValue);
 
   // Allow spaces in text — don't format unless it's a pure number
   const numericOnly = value.replace(/,/g, ""); // remove commas to check
@@ -69,7 +69,9 @@ export const formatMoneyInput = (inputValue: string | number) => {
   }
 
   // Split whole and decimal
-  let [whole, decimal] = numericOnly.split(".");
+  const parts = numericOnly.split(".");
+  let whole = parts[0];
+  const decimal = parts[1];
 
   // Add commas to whole number
   whole = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
